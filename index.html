@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Brainstorm Logbook Board</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:#f4f6fb;
+}
+
+header{
+  background:#4a6cf7;
+  color:white;
+  padding:15px 25px;
+  font-size:20px;
+  font-weight:bold;
+}
+
+#board{
+  position:relative;
+  height:90vh;
+  overflow:hidden;
+}
+
+.note{
+  position:absolute;
+  width:200px;
+  min-height:120px;
+  background:#fff8a6;
+  padding:10px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.15);
+  cursor:move;
+}
+
+.note textarea{
+  width:100%;
+  border:none;
+  resize:none;
+  background:transparent;
+  font-size:14px;
+  outline:none;
+}
+
+.add-btn{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  background:#4a6cf7;
+  color:white;
+  border:none;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  font-size:30px;
+  cursor:pointer;
+  box-shadow:0 5px 12px rgba(0,0,0,0.25);
+}
+
+.comment{
+  margin-top:8px;
+  font-size:12px;
+  background:#ffffff;
+  padding:4px;
+  border-radius:5px;
+}
+
+.comment-input{
+  width:100%;
+  margin-top:5px;
+  font-size:12px;
+}
+
+</style>
+</head>
+<body>
+
+<header>AI Speaking Logbook Board</header>
+
+<div id="board"></div>
+
+<button class="add-btn" onclick="createNote()">+</button>
+
+<script>
+let board = document.getElementById("board");
+
+function createNote(x=100,y=100){
+
+let note = document.createElement("div");
+note.className="note";
+note.style.left=x+"px";
+note.style.top=y+"px";
+
+note.innerHTML=`
+<textarea placeholder="Write your idea or reflection..."></textarea>
+<div class="comments"></div>
+<input class="comment-input" placeholder="Add comment..." />
+`;
+
+let input = note.querySelector(".comment-input");
+let commentsDiv = note.querySelector(".comments");
+
+input.addEventListener("keypress",function(e){
+
+if(e.key==='Enter'){
+
+let c=document.createElement("div");
+c.className="comment";
+c.textContent=input.value;
+commentsDiv.appendChild(c);
+
+input.value="";
+
+}
+
+});
+
+makeDraggable(note);
+
+board.appendChild(note);
+
+}
+
+function makeDraggable(el){
+
+let offsetX=0;
+let offsetY=0;
+let isDown=false;
+
+el.addEventListener("mousedown",function(e){
+
+isDown=true;
+
+offsetX=e.clientX-el.offsetLeft;
+offsetY=e.clientY-el.offsetTop;
+
+});
+
+
+document.addEventListener("mouseup",function(){
+
+isDown=false;
+
+});
+
+
+document.addEventListener("mousemove",function(e){
+
+if(!isDown) return;
+
+el.style.left=e.clientX-offsetX+"px";
+el.style.top=e.clientY-offsetY+"px";
+
+});
+
+}
+
+createNote(200,150);
+createNote(450,200);
+
+</script>
+
+</body>
+</html>
